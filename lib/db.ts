@@ -1,5 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { fechaHoraBuenosAires } from "./fecha";
+import type { FilaHistorica, TipoDia } from "./historico";
 import type { Zona } from "./tipos";
 
 /** Cliente HTTP de Neon: una consulta por pedido, ideal para funciones serverless. */
@@ -36,4 +37,16 @@ export async function guardarMuestra(feedTs: number, zonas: Zona[]) {
     select (select count(*) from nueva)::int as nueva, (select count(*) from acumuladas)::int as zonas
   `;
   return { fecha, hora, nueva: resultado?.nueva === 1, zonasGuardadas: Number(resultado?.zonas ?? 0) };
+}
+
+/** Totales por hexágono y hora, sumando todos los días del tipo pedido (isodow 6 y 7 = fin de semana). */
+export async function leerHistorico(dia: TipoDia): Promise<FilaHistorica[]> {
+  const sql = conexion();
+  const filas = await sql`
+    select hex, hora, sum(suma)::float8 as suma, sum(n)::int as n
+    from velocidad_zona
+    where (extract(isodow from fecha) >= 6) = ${dia === "finde"}
+    group by hex, hora
+  `;
+  return filas as FilaHistorica[];
 }

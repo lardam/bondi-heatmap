@@ -36,6 +36,7 @@ export interface PropiedadesZona {
   hex: string;
   promedio: number; // km/h, redondeado a un decimal
   n: number;
+  relativo?: number; // solo en el histórico comparado: % de la velocidad de 0 a 5 h
 }
 
 export type ZonasGeoJSON = FeatureCollection<Polygon, PropiedadesZona>;

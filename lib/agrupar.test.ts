@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { agrupar, conMinimo, msAKmh, promedio } from "./agrupar";
 import { bbox, estaEnCaba } from "./caba";
 import { BBOX_CABA } from "./config";
-import { fechaHoraBuenosAires } from "./fecha";
+import { ahoraEnBuenosAires, fechaHoraBuenosAires } from "./fecha";
 import feedEjemplo from "./fixture/feed-ejemplo.json";
 import { zonasAGeoJSON } from "./geojson";
 import type { EntidadVehiculo, FeedVehiculos } from "./tipos";
@@ -134,5 +134,13 @@ describe("BBOX_CABA", () => {
     expect(este).toBeGreaterThanOrEqual(bbox.este);
     expect(norte).toBeGreaterThanOrEqual(bbox.norte);
     expect(bbox.oeste - oeste).toBeLessThan(0.01);
+  });
+});
+
+describe("ahoraEnBuenosAires", () => {
+  it("usa el día de Buenos Aires para decidir hábil o fin de semana", () => {
+    // Sábado 2026-12-19 01:00 UTC = viernes 18 a las 22 h en Buenos Aires
+    expect(ahoraEnBuenosAires(new Date(Date.UTC(2026, 11, 19, 1)))).toEqual({ dia: "habil", hora: 22 });
+    expect(ahoraEnBuenosAires(new Date(Date.UTC(2026, 11, 20, 15)))).toEqual({ dia: "finde", hora: 12 });
   });
 });
