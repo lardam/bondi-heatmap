@@ -1,12 +1,9 @@
 import feedEjemplo from "./fixture/feed-ejemplo.json";
-import type { FeedVehiculos } from "./tipos";
+import type { FeedVehiculos, OrigenDatos } from "./tipos";
 
 const URL_API = "https://apitransporte.buenosaires.gob.ar/colectivos/vehiclePositions";
 // Medido: la API suele tardar entre 10 y 15 s, y a veces bastante más.
 const TIMEOUT_MS = 45_000;
-
-/** "ejemplo" = no hay credenciales y se usa el fixture del repo (modo demo). */
-export type OrigenDatos = "api" | "ejemplo";
 
 export class ErrorApiTransporte extends Error {}
 

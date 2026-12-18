@@ -9,3 +9,6 @@ export const N_MINIMO_HISTORICO = 20;
 export const N_MINIMO_EN_VIVO = 3;
 
 export const ZONA_HORARIA = "America/Argentina/Buenos_Aires";
+
+/** Bounding box de CABA [oeste, sur, este, norte], redondeado del polígono oficial (lo verifica un test). */
+export const BBOX_CABA: [number, number, number, number] = [-58.532, -34.706, -58.335, -34.526];

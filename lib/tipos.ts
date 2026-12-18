@@ -1,3 +1,5 @@
+import type { FeatureCollection, Polygon } from "geojson";
+
 // Forma del feed `vehiclePositions` de la API de transporte de la Ciudad.
 // Es GTFS-Realtime serializado a JSON: todos los campos llevan `_` adelante.
 // Forma confirmada con una respuesta real el 18/12/2026 (`npm run verificar-api`): ~14.000
@@ -24,4 +26,23 @@ export interface Zona {
   hex: string;
   suma: number; // km/h
   n: number;
+}
+
+/** "ejemplo" = no hay credenciales y se usa el fixture del repo (modo demo). */
+export type OrigenDatos = "api" | "ejemplo";
+
+/** Propiedades de cada hexágono que recibe el mapa. */
+export interface PropiedadesZona {
+  hex: string;
+  promedio: number; // km/h, redondeado a un decimal
+  n: number;
+}
+
+export type ZonasGeoJSON = FeatureCollection<Polygon, PropiedadesZona>;
+
+/** Cuerpo de `GET /api/en-vivo`. */
+export interface RespuestaEnVivo {
+  origen: OrigenDatos;
+  feedTs: number;
+  zonas: ZonasGeoJSON;
 }

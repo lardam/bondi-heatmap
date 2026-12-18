@@ -10,7 +10,7 @@ const poligonos = perimetro.features.flatMap(
 
 // El bounding box se calcula del polígono para descartar rápido lo que queda lejos.
 const puntos = poligonos.flat(2);
-const bbox = {
+export const bbox = {
   oeste: Math.min(...puntos.map((p) => p[0])),
   este: Math.max(...puntos.map((p) => p[0])),
   sur: Math.min(...puntos.map((p) => p[1])),

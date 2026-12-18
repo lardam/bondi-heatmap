@@ -1,9 +1,11 @@
 import { latLngToCell } from "h3-js";
 import { describe, expect, it } from "vitest";
 import { agrupar, conMinimo, msAKmh, promedio } from "./agrupar";
-import { estaEnCaba } from "./caba";
+import { bbox, estaEnCaba } from "./caba";
+import { BBOX_CABA } from "./config";
 import { fechaHoraBuenosAires } from "./fecha";
 import feedEjemplo from "./fixture/feed-ejemplo.json";
+import { zonasAGeoJSON } from "./geojson";
 import type { EntidadVehiculo, FeedVehiculos } from "./tipos";
 
 const TS = 1797600260;
@@ -110,5 +112,27 @@ describe("fechaHoraBuenosAires", () => {
   it("devuelve la hora 0 a la medianoche local", () => {
     const ts = Date.UTC(2026, 5, 15, 3, 0) / 1000;
     expect(fechaHoraBuenosAires(ts)).toEqual({ fecha: "2026-06-15", hora: 0 });
+  });
+});
+
+describe("zonasAGeoJSON", () => {
+  it("arma un hexágono cerrado con promedio redondeado", () => {
+    const hex = latLngToCell(OBELISCO.lat, OBELISCO.lng, 8);
+    const [f] = zonasAGeoJSON([{ hex, suma: 100, n: 3 }]).features;
+    const anillo = f!.geometry.coordinates[0]!;
+    expect(anillo).toHaveLength(7);
+    expect(anillo[0]).toEqual(anillo[6]);
+    expect(f!.properties).toEqual({ hex, promedio: 33.3, n: 3 });
+  });
+});
+
+describe("BBOX_CABA", () => {
+  it("contiene el bounding box del polígono oficial", () => {
+    const [oeste, sur, este, norte] = BBOX_CABA;
+    expect(oeste).toBeLessThanOrEqual(bbox.oeste);
+    expect(sur).toBeLessThanOrEqual(bbox.sur);
+    expect(este).toBeGreaterThanOrEqual(bbox.este);
+    expect(norte).toBeGreaterThanOrEqual(bbox.norte);
+    expect(bbox.oeste - oeste).toBeLessThan(0.01);
   });
 });
