@@ -1,0 +1,11 @@
+/** Resolución H3: cada hexágono mide unos 0,7 km². */
+export const RESOLUCION_H3 = 8;
+
+/** Una posición con más de 5 minutos de diferencia con el encabezado del feed se descarta. */
+export const ANTIGUEDAD_MAXIMA_S = 5 * 60;
+
+/** Mínimo de mediciones para mostrar un hexágono. */
+export const N_MINIMO_HISTORICO = 20;
+export const N_MINIMO_EN_VIVO = 3;
+
+export const ZONA_HORARIA = "America/Argentina/Buenos_Aires";

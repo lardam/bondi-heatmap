@@ -1,0 +1,463 @@
+{
+ "_entity": [
+  {
+   "_id": "1",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.6037,
+     "_longitude": -58.3816,
+     "_speed": 0
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "101",
+     "_trip_id": "70001-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100001",
+     "_label": "ej-2"
+    }
+   }
+  },
+  {
+   "_id": "2",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.603500000000004,
+     "_longitude": -58.3814,
+     "_speed": 1.5
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "102",
+     "_trip_id": "70002-1",
+     "_direction_id": 0
+    },
+    "_vehicle": {
+     "_id": "100002",
+     "_label": "ej-3"
+    }
+   }
+  },
+  {
+   "_id": "3",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.603300000000004,
+     "_longitude": -58.3812,
+     "_speed": 2.8
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "103",
+     "_trip_id": "70000-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100003",
+     "_label": "ej-4"
+    }
+   }
+  },
+  {
+   "_id": "4",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.603100000000005,
+     "_longitude": -58.381,
+     "_speed": 3.2
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "104",
+     "_trip_id": "70001-1",
+     "_direction_id": 0
+    },
+    "_vehicle": {
+     "_id": "100004",
+     "_label": "ej-5"
+    }
+   }
+  },
+  {
+   "_id": "5",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.5795,
+     "_longitude": -58.4245,
+     "_speed": 4.5
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "105",
+     "_trip_id": "70002-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100005",
+     "_label": "ej-6"
+    }
+   }
+  },
+  {
+   "_id": "6",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.5793,
+     "_longitude": -58.4243,
+     "_speed": 5.1
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "106",
+     "_trip_id": "70000-1",
+     "_direction_id": 0
+    },
+    "_vehicle": {
+     "_id": "100006",
+     "_label": "ej-7"
+    }
+   }
+  },
+  {
+   "_id": "7",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.579100000000004,
+     "_longitude": -58.4241,
+     "_speed": 6
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "100",
+     "_trip_id": "70001-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100007",
+     "_label": "ej-8"
+    }
+   }
+  },
+  {
+   "_id": "8",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.628,
+     "_longitude": -58.463,
+     "_speed": 3.6
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "101",
+     "_trip_id": "70002-1",
+     "_direction_id": 0
+    },
+    "_vehicle": {
+     "_id": "100008",
+     "_label": "ej-9"
+    }
+   }
+  },
+  {
+   "_id": "9",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.6278,
+     "_longitude": -58.4628,
+     "_speed": 4.2
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "102",
+     "_trip_id": "70000-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100009",
+     "_label": "ej-10"
+    }
+   }
+  },
+  {
+   "_id": "10",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.6276,
+     "_longitude": -58.4626,
+     "_speed": 0
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "103",
+     "_trip_id": "70001-1",
+     "_direction_id": 0
+    },
+    "_vehicle": {
+     "_id": "100010",
+     "_label": "ej-11"
+    }
+   }
+  },
+  {
+   "_id": "11",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.6274,
+     "_longitude": -58.4624,
+     "_speed": 5
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "104",
+     "_trip_id": "70002-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100011",
+     "_label": "ej-12"
+    }
+   }
+  },
+  {
+   "_id": "12",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.6272,
+     "_longitude": -58.4622,
+     "_speed": 4.8
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "105",
+     "_trip_id": "70000-1",
+     "_direction_id": 0
+    },
+    "_vehicle": {
+     "_id": "100012",
+     "_label": "ej-13"
+    }
+   }
+  },
+  {
+   "_id": "13",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.5627,
+     "_longitude": -58.4583,
+     "_speed": 7.5
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "106",
+     "_trip_id": "70001-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100013",
+     "_label": "ej-14"
+    }
+   }
+  },
+  {
+   "_id": "14",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.5625,
+     "_longitude": -58.4581,
+     "_speed": 8.1
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "100",
+     "_trip_id": "70002-1",
+     "_direction_id": 0
+    },
+    "_vehicle": {
+     "_id": "100014",
+     "_label": "ej-15"
+    }
+   }
+  },
+  {
+   "_id": "15",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.5623,
+     "_longitude": -58.4579,
+     "_speed": 6.9
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "101",
+     "_trip_id": "70000-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100015",
+     "_label": "ej-16"
+    }
+   }
+  },
+  {
+   "_id": "16",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.645,
+     "_longitude": -58.379,
+     "_speed": 9.2
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "102",
+     "_trip_id": "70001-1",
+     "_direction_id": 0
+    },
+    "_vehicle": {
+     "_id": "100016",
+     "_label": "ej-17"
+    }
+   }
+  },
+  {
+   "_id": "17",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.644800000000004,
+     "_longitude": -58.3788,
+     "_speed": 10.5
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "103",
+     "_trip_id": "70002-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100017",
+     "_label": "ej-18"
+    }
+   }
+  },
+  {
+   "_id": "18",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.644600000000004,
+     "_longitude": -58.3786,
+     "_speed": 8.8
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "104",
+     "_trip_id": "70000-1",
+     "_direction_id": 0
+    },
+    "_vehicle": {
+     "_id": "100018",
+     "_label": "ej-19"
+    }
+   }
+  },
+  {
+   "_id": "19",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.644400000000005,
+     "_longitude": -58.3784,
+     "_speed": 9.9
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "105",
+     "_trip_id": "70001-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100019",
+     "_label": "ej-20"
+    }
+   }
+  },
+  {
+   "_id": "20",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.6037,
+     "_longitude": -58.3816,
+     "_speed": 3
+    },
+    "_timestamp": 1797600230,
+    "_trip": null,
+    "_vehicle": {
+     "_id": "100020",
+     "_label": "ej-21"
+    }
+   }
+  },
+  {
+   "_id": "21",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.5795,
+     "_longitude": -58.4245,
+     "_speed": 3
+    },
+    "_timestamp": 1797599360,
+    "_trip": {
+     "_route_id": "100",
+     "_trip_id": "70000-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100021",
+     "_label": "ej-22"
+    }
+   }
+  },
+  {
+   "_id": "22",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.7,
+     "_longitude": -58.39,
+     "_speed": 3
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "101",
+     "_trip_id": "70001-1",
+     "_direction_id": 0
+    },
+    "_vehicle": {
+     "_id": "100022",
+     "_label": "ej-23"
+    }
+   }
+  },
+  {
+   "_id": "23",
+   "_vehicle": {
+    "_position": {
+     "_latitude": -34.53,
+     "_longitude": -58.34,
+     "_speed": 3
+    },
+    "_timestamp": 1797600230,
+    "_trip": {
+     "_route_id": "102",
+     "_trip_id": "70002-1",
+     "_direction_id": 1
+    },
+    "_vehicle": {
+     "_id": "100023",
+     "_label": "ej-24"
+    }
+   }
+  }
+ ],
+ "_header": {
+  "_timestamp": 1797600260
+ }
+}

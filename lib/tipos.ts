@@ -1,0 +1,27 @@
+// Forma del feed `vehiclePositions` de la API de transporte de la Ciudad.
+// Es GTFS-Realtime serializado a JSON: todos los campos llevan `_` adelante.
+// Forma confirmada con una respuesta real el 18/12/2026 (`npm run verificar-api`): ~14.000
+// entidades, 8,6 MB. Solo tipamos lo que usamos; `_bearing` y `_occupancy_status` vienen siempre en 0.
+// `_speed` llega en m/s, pero sale de km/h enteros: `_speed * 3.6` da números redondos.
+
+export interface FeedVehiculos {
+  _header: { _timestamp: number };
+  _entity: EntidadVehiculo[];
+}
+
+export interface EntidadVehiculo {
+  _id: string;
+  _vehicle: {
+    _position: { _latitude: number; _longitude: number; _speed: number }; // _speed en m/s
+    _timestamp: number; // segundos Unix
+    _trip: { _route_id: string; _trip_id: string; _direction_id: number } | null;
+    _vehicle: { _id: string; _label: string }; // `_id` identifica al colectivo
+  };
+}
+
+/** Acumulado de un hexágono H3: el promedio es `suma / n`. */
+export interface Zona {
+  hex: string;
+  suma: number; // km/h
+  n: number;
+}
