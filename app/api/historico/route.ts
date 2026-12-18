@@ -1,6 +1,7 @@
 import { leerHistorico } from "@/lib/db";
 import { contornoHex } from "@/lib/geojson";
 import { redirigirSiNoCanonica } from "@/lib/http";
+import { barriosPorHora } from "@/lib/ranking";
 import { armarHistorico, esTipoDia, type RespuestaHistorico } from "@/lib/historico";
 
 const sinCache = { "Cache-Control": "no-store" };
@@ -18,7 +19,8 @@ export async function GET(request: Request) {
   }
 
   try {
-    const cuerpo: RespuestaHistorico = { dia, zonas: armarHistorico(await leerHistorico(dia), contornoHex) };
+    const filas = await leerHistorico(dia);
+    const cuerpo: RespuestaHistorico = { dia, zonas: armarHistorico(filas, contornoHex), barrios: barriosPorHora(filas) };
     // Una hora en la CDN: los datos cambian cada 15 minutos y así la base no se despierta en cada visita.
     return Response.json(cuerpo, { headers: { "Cache-Control": "public, s-maxage=3600" } });
   } catch (error) {

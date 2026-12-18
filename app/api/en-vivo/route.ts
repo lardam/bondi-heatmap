@@ -1,9 +1,12 @@
 import { connection } from "next/server";
 import { agrupar, conMinimo } from "@/lib/agrupar";
 import { ErrorApiTransporte, obtenerFeed } from "@/lib/api-transporte";
-import { N_MINIMO_EN_VIVO } from "@/lib/config";
+import { barrioDeHex } from "@/lib/barrios";
+import { N_MINIMO_EN_VIVO, N_MINIMO_RANKING_EN_VIVO } from "@/lib/config";
 import { zonasAGeoJSON } from "@/lib/geojson";
 import { redirigirSiNoCanonica } from "@/lib/http";
+import { lineaDe } from "@/lib/lineas";
+import { masLentos, sumarPor } from "@/lib/ranking";
 import type { RespuestaEnVivo } from "@/lib/tipos";
 
 // La API de transporte puede tardar más de 20 s.
@@ -16,8 +19,19 @@ export async function GET(request: Request) {
 
   try {
     const { feed, origen } = await obtenerFeed();
-    const { feedTs, zonas } = agrupar(feed);
-    const cuerpo: RespuestaEnVivo = { origen, feedTs, zonas: zonasAGeoJSON(conMinimo(zonas, N_MINIMO_EN_VIVO)) };
+    const { feedTs, zonas, porRecorrido } = agrupar(feed);
+    const recorridos = [...porRecorrido].map(([ruta, r]) => ({ ...r, linea: lineaDe(ruta) }));
+    const porLinea = sumarPor(recorridos, (r) => r.linea);
+    const total = recorridos.reduce((t, r) => t + r.n, 0);
+    const conLinea = [...porLinea.values()].reduce((t, l) => t + l.n, 0);
+    const cuerpo: RespuestaEnVivo = {
+      origen,
+      feedTs,
+      zonas: zonasAGeoJSON(conMinimo(zonas, N_MINIMO_EN_VIVO)),
+      barrios: masLentos(sumarPor(zonas, (z) => barrioDeHex(z.hex)), N_MINIMO_RANKING_EN_VIVO),
+      lineas: masLentos(porLinea, N_MINIMO_RANKING_EN_VIVO),
+      coberturaLineas: total ? conLinea / total : 0,
+    };
     // La CDN de Vercel guarda la respuesta un minuto: la API externa se consulta como mucho una vez por minuto.
     return Response.json(cuerpo, {
       headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120" },

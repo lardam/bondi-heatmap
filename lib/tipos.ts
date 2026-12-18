@@ -46,4 +46,14 @@ export interface RespuestaEnVivo {
   origen: OrigenDatos;
   feedTs: number;
   zonas: ZonasGeoJSON;
+  barrios: Puesto[]; // los 5 barrios más lentos
+  lineas: Puesto[]; // las 5 líneas más lentas
+  coberturaLineas: number; // fracción de colectivos cuya línea se conoce, de 0 a 1
+}
+
+/** Un barrio o una línea en un ranking de velocidad. */
+export interface Puesto {
+  nombre: string;
+  promedio: number; // km/h
+  n: number; // mediciones
 }

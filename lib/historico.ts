@@ -1,6 +1,6 @@
 // Lógica del modo histórico sin dependencias de servidor: la usan la ruta y el navegador.
 import { N_MINIMO_HISTORICO } from "./config";
-import type { PropiedadesZona, ZonasGeoJSON } from "./tipos";
+import type { PropiedadesZona, Puesto, ZonasGeoJSON } from "./tipos";
 
 export type TipoDia = "habil" | "finde";
 export const esTipoDia = (valor: unknown): valor is TipoDia => valor === "habil" || valor === "finde";
@@ -27,6 +27,7 @@ export interface ZonaHistorica {
 export interface RespuestaHistorico {
   dia: TipoDia;
   zonas: ZonaHistorica[];
+  barrios: Puesto[][]; // los 5 barrios más lentos de cada hora
 }
 
 const redondear = (x: number) => Math.round(x * 10) / 10;

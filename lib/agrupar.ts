@@ -12,6 +12,7 @@ export const conMinimo = (zonas: Zona[], nMinimo: number) => zonas.filter((z) =>
 export interface ResultadoAgrupado {
   feedTs: number;
   zonas: Zona[];
+  porRecorrido: Map<string, { suma: number; n: number }>; // por _route_id, con los mismos filtros que las zonas
   descartados: {
     datosInvalidos: number;
     sinViaje: number;
@@ -30,7 +31,7 @@ export function agrupar(feed: FeedVehiculos): ResultadoAgrupado {
   const feedTs = feed._header._timestamp;
   const descartados = { datosInvalidos: 0, sinViaje: 0, posicionVieja: 0, fueraDeCaba: 0, duplicados: 0 };
   // Un mismo colectivo puede aparecer más de una vez: nos quedamos con su posición más reciente.
-  const porVehiculo = new Map<string, { ts: number; hex: string; kmh: number }>();
+  const porVehiculo = new Map<string, { ts: number; hex: string; ruta: string; kmh: number }>();
 
   for (const entidad of feed._entity) {
     if (!tieneDatosValidos(entidad)) {
@@ -55,19 +56,29 @@ export function agrupar(feed: FeedVehiculos): ResultadoAgrupado {
     const previo = porVehiculo.get(id);
     if (previo) descartados.duplicados++;
     if (!previo || v._timestamp > previo.ts) {
-      porVehiculo.set(id, { ts: v._timestamp, hex: latLngToCell(lat, lng, RESOLUCION_H3), kmh: msAKmh(_speed) });
+      porVehiculo.set(id, {
+        ts: v._timestamp,
+        hex: latLngToCell(lat, lng, RESOLUCION_H3),
+        ruta: v._trip._route_id,
+        kmh: msAKmh(_speed),
+      });
     }
   }
 
   const zonas = new Map<string, Zona>();
-  for (const { hex, kmh } of porVehiculo.values()) {
+  const porRecorrido = new Map<string, { suma: number; n: number }>();
+  for (const { hex, ruta, kmh } of porVehiculo.values()) {
     const zona = zonas.get(hex) ?? { hex, suma: 0, n: 0 };
     zona.suma += kmh;
     zona.n++;
     zonas.set(hex, zona);
+    const recorrido = porRecorrido.get(ruta) ?? { suma: 0, n: 0 };
+    recorrido.suma += kmh;
+    recorrido.n++;
+    porRecorrido.set(ruta, recorrido);
   }
 
-  return { feedTs, zonas: [...zonas.values()], descartados };
+  return { feedTs, zonas: [...zonas.values()], porRecorrido, descartados };
 }
 
 // El feed viene de afuera: chequeamos en tiempo de ejecución lo que el tipo solo promete.

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ControlesHistorico from "@/components/ControlesHistorico";
 import PanelZona from "@/components/PanelZona";
+import Rankings from "@/components/Rankings";
 import { BBOX_CABA, N_MINIMO_EN_VIVO, N_MINIMO_HISTORICO, ZONA_HORARIA } from "@/lib/config";
 import { colorSegun, ESCALA_KMH, ESCALA_RELATIVA, OPACIDAD_ZONAS } from "@/lib/escala";
 import { ahoraEnBuenosAires } from "@/lib/fecha";
@@ -244,6 +245,10 @@ export default function MapaVelocidad() {
             Estado del recolector
           </Link>
         </p>
+        {modo === "vivo" && vivo && (
+          <Rankings barrios={vivo.barrios} lineas={vivo.lineas} coberturaLineas={vivo.coberturaLineas} />
+        )}
+        {modo === "historico" && historico?.ok && <Rankings barrios={historico.datos.barrios[hora] ?? []} />}
         {modo === "vivo" && vivo?.origen === "ejemplo" && (
           <p className="mt-2 rounded bg-amber-100 px-2 py-1 text-xs font-medium text-amber-900">
             Datos de ejemplo: no hay credenciales de la API configuradas.
@@ -288,7 +293,13 @@ function Estado(props: { cargando?: string; error?: string; vacio?: string; onRe
   if (!props.cargando && !props.error && !props.vacio) return null;
   return (
     <div className="absolute top-1/2 left-1/2 w-[min(20rem,90%)] -translate-1/2 rounded-lg bg-white/95 p-4 text-center shadow">
-      {props.cargando && <p role="status">{props.cargando}</p>}
+      {props.cargando && (
+        <div role="status">
+          {/* eslint-disable-next-line @next/next/no-img-element -- imagen chica y estática, no hace falta next/image */}
+          <img src="/cabeza.webp" alt="" width={54} height={80} className="mx-auto mb-2 h-20 w-auto motion-safe:animate-cabeceo" />
+          <p>{props.cargando}</p>
+        </div>
+      )}
       {props.vacio && <p role="status">{props.vacio}</p>}
       {props.error && (
         <div role="alert">

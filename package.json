@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "verificar-api": "node --env-file=.env.local scripts/verificar-api.mjs",
-    "db:schema": "node --env-file=.env.local scripts/aplicar-schema.mjs"
+    "db:schema": "node --env-file=.env.local scripts/aplicar-schema.mjs",
+    "actualizar-lineas": "node --env-file=.env.local scripts/actualizar-lineas.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

@@ -144,3 +144,11 @@ describe("ahoraEnBuenosAires", () => {
     expect(ahoraEnBuenosAires(new Date(Date.UTC(2026, 11, 20, 15)))).toEqual({ dia: "finde", hora: 12 });
   });
 });
+
+describe("agrupar por recorrido", () => {
+  it("acumula la velocidad de cada _route_id con los mismos filtros que las zonas", () => {
+    const { porRecorrido } = agrupar(feedEjemplo as FeedVehiculos);
+    const total = [...porRecorrido.values()].reduce((t, r) => t + r.n, 0);
+    expect(total).toBe(19); // los mismos 19 colectivos que quedan en las zonas
+  });
+});

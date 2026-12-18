@@ -2,7 +2,7 @@
 import perimetro from "../data/caba-perimetro.json";
 
 type Punto = [lng: number, lat: number];
-type Poligono = Punto[][]; // primer anillo: borde exterior; el resto, huecos
+export type Poligono = Punto[][]; // primer anillo: borde exterior; el resto, huecos
 
 const poligonos = perimetro.features.flatMap(
   (f) => f.geometry.coordinates as unknown as Poligono[],
@@ -25,7 +25,7 @@ export function estaEnCaba(lat: number, lng: number): boolean {
 
 // Ray casting par-impar: se cuenta cuántos bordes cruza una semirrecta hacia la derecha.
 // Recorriendo todos los anillos juntos, los huecos se restan solos.
-function dentroDelPoligono(x: number, y: number, anillos: Poligono): boolean {
+export function dentroDelPoligono(x: number, y: number, anillos: Poligono): boolean {
   let dentro = false;
   for (const anillo of anillos) {
     for (let i = 0, j = anillo.length - 1; i < anillo.length; j = i++) {
