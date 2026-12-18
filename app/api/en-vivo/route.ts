@@ -3,13 +3,16 @@ import { agrupar, conMinimo } from "@/lib/agrupar";
 import { ErrorApiTransporte, obtenerFeed } from "@/lib/api-transporte";
 import { N_MINIMO_EN_VIVO } from "@/lib/config";
 import { zonasAGeoJSON } from "@/lib/geojson";
+import { redirigirSiNoCanonica } from "@/lib/http";
 import type { RespuestaEnVivo } from "@/lib/tipos";
 
 // La API de transporte puede tardar más de 20 s.
 export const maxDuration = 60;
 
-export async function GET() {
+export async function GET(request: Request) {
   await connection(); // siempre en el momento del pedido, nunca en el build
+  const redireccion = redirigirSiNoCanonica(request, "");
+  if (redireccion) return redireccion;
 
   try {
     const { feed, origen } = await obtenerFeed();

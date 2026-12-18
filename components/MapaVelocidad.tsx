@@ -2,6 +2,7 @@
 
 import { Map as MapaLibre, NavigationControl, setWorkerUrl, type GeoJSONSource, type PointLike } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ControlesHistorico from "@/components/ControlesHistorico";
 import PanelZona from "@/components/PanelZona";
@@ -238,7 +239,10 @@ export default function MapaVelocidad() {
             : `Promedio a las ${hora} h · ${dia === "habil" ? "días hábiles" : "fines de semana"}`}
         </p>
         <p className="mt-1 text-xs text-zinc-600">
-          Mide la velocidad de los colectivos, paradas incluidas, no la del tránsito general.
+          Mide la velocidad de los colectivos, paradas incluidas, no la del tránsito general.{" "}
+          <Link href="/estado" className="underline underline-offset-2">
+            Estado del recolector
+          </Link>
         </p>
         {modo === "vivo" && vivo?.origen === "ejemplo" && (
           <p className="mt-2 rounded bg-amber-100 px-2 py-1 text-xs font-medium text-amber-900">
