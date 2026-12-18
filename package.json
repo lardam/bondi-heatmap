@@ -9,9 +9,11 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "verificar-api": "node --env-file=.env.local scripts/verificar-api.mjs"
+    "verificar-api": "node --env-file=.env.local scripts/verificar-api.mjs",
+    "db:schema": "node --env-file=.env.local scripts/aplicar-schema.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "h3-js": "^4.5.0",
     "maplibre-gl": "^6.22.0",
     "next": "16.5.3",

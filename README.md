@@ -18,6 +18,7 @@ Para datos reales, copiá `.env.example` a `.env.local` y completá las credenci
 ```bash
 npm run verificar-api   # resume la forma de una respuesta real
 npm test                # tests con Vitest
+npm run db:schema       # crea las tablas de db/schema.sql en DATABASE_URL
 ```
 
 ## Datos
